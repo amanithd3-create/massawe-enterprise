@@ -138,11 +138,89 @@ useEffect(()=>{
   });
   return ()=>subscription.unsubscribe();
 },[]);
-async function askMassaweAI(e){e.preventDefault();const q=assistantInput.trim();if(!q||busy)return;setAssistantInput("");setAssistantMessages(m=>[...m,{role:"user",text:q},{role:"assistant",text:"Thinking…"}]);try{const history=assistantMessages.slice(-6).map(m=>({role:m.role,text:m.text}));const {data,error}=await supabase.functions.invoke("massawe-ai",{body:{message:q,history}});if(error)throw error;if(data?.error)throw new Error(data.error);setAssistantMessages(m=>[...m.slice(0,-1),{role:"assistant",text:data.answer||"I couldn’t answer that just now. Please try again."}]);}catch(error){setAssistantMessages(m=>[...m.slice(0,-1),{role:"assistant",text:error.message||"MASSAWE AI is temporarily unavailable. Please try again."}]);}}
-function startMassaweVoice(){const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SpeechRecognition){setAssistantMessages(m=>[...m,{role:"assistant",text:"Voice input is not supported by this browser. Please use Chrome on Android or type your question."}]);return;}try{const recognition=new SpeechRecognition();recognition.lang=navigator.language||"en-US";recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=()=>setVoiceListening(true);recognition.onresult=e=>setAssistantInput(e.results?.[0]?.[0]?.transcript||"");recognition.onerror=()=>setAssistantMessages(m=>[...m,{role:"assistant",text:"I could not hear that clearly. Please check microphone permission and try again."}]);recognition.onend=()=>setVoiceListening(false);recognition.start();}catch(error){setVoiceListening(false);setAssistantMessages(m=>[...m,{role:"assistant",text:"Microphone could not start. Please allow microphone access and try again."}]);}}
-function speakMassaweAI(text){if(!("speechSynthesis" in window)){setAssistantMessages(m=>[...m,{role:"assistant",text:"Voice playback is not supported by this browser."}]);return;}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang=navigator.language||"en-US";utterance.rate=1;window.speechSynthesis.speak(utterance);}function startJarvisVoice(){const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SpeechRecognition){setJarvisMessages(m=>[...m,{role:"assistant",text:"Voice input is not supported by this browser. Please use Chrome or type your question."}]);return;}try{const recognition=new SpeechRecognition();recognition.lang=navigator.language||"en-US";recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=()=>setJarvisVoiceListening(true);recognition.onresult=e=>setJarvisInput(e.results?.[0]?.[0]?.transcript||"");recognition.onerror=()=>setJarvisMessages(m=>[...m,{role:"assistant",text:"I could not hear that clearly. Check microphone permission and try again."}]);recognition.onend=()=>setJarvisVoiceListening(false);recognition.start();}catch(error){setJarvisVoiceListening(false);setJarvisMessages(m=>[...m,{role:"assistant",text:"Microphone could not start. Please allow microphone access."}]);}}
-function speakJarvis(text){if(!("speechSynthesis" in window)){setJarvisMessages(m=>[...m,{role:"assistant",text:"Voice playback is not supported by this browser."}]);return;}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang=navigator.language||"en-US";utterance.rate=1;window.speechSynthesis.speak(utterance);}
-async function askJarvis(e){e.preventDefault();const q=jarvisInput.trim();if(!q||busy)return;if((user?.id!==MASSAWE_OWNER_ID||user?.role!=="owner")){setJarvisMessages(m=>[...m,{role:"assistant",text:"MASSAWE JARVIS is private to the business owner."}]);return;}setJarvisInput("");setJarvisMessages(m=>[...m,{role:"user",text:q},{role:"assistant",text:"Thinking…"}]);try{const history=jarvisMessages.slice(-8).map(m=>({role:m.role,text:m.text}));const {data,error}=await supabase.functions.invoke("massawe-jarvis",{body:{message:q,history}});if(error)throw error;if(data?.error)throw new Error(data.error);setJarvisMessages(m=>[...m.slice(0,-1),{role:"assistant",text:data.answer||"I couldn't answer just now. Please try again."}]);}catch(error){setJarvisMessages(m=>[...m.slice(0,-1),{role:"assistant",text:error.message||"MASSAWE JARVIS is temporarily unavailable."}]);}} AI is temporarily unavailable. Please try again."}]);}}async function logout(){const {error}=await supabase.auth.signOut();if(error){flash(error.message);return;}setToken("");setUser(null);localStorage.removeItem("me_token");localStorage.removeItem("me_user");setPage("Overview");flash("You have signed out.")}
+async function askMassaweAI(e){
+  e.preventDefault();
+  const q=assistantInput.trim();
+  if(!q||busy)return;
+  setAssistantInput("");
+  setAssistantMessages(m=>[...m,{role:"user",text:q},{role:"assistant",text:"Thinking…"}]);
+  try{
+    const history=assistantMessages.slice(-6).map(m=>({role:m.role,text:m.text}));
+    const {data,error}=await supabase.functions.invoke("massawe-ai",{body:{message:q,history}});
+    if(error)throw error;
+    if(data?.error)throw new Error(data.error);
+    setAssistantMessages(m=>[...m.slice(0,-1),{role:"assistant",text:data.answer||"I couldn’t answer that just now. Please try again."}]);
+  }catch(error){
+    setAssistantMessages(m=>[...m.slice(0,-1),{role:"assistant",text:error.message||"MASSAWE AI is temporarily unavailable. Please try again."}]);
+  }
+}
+function startMassaweVoice(){
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){setAssistantMessages(m=>[...m,{role:"assistant",text:"Voice input is not supported by this browser. Please use Chrome on Android or type your question."}]);return;}
+  try{
+    const recognition=new SpeechRecognition();
+    recognition.lang=navigator.language||"en-US";
+    recognition.interimResults=false;
+    recognition.maxAlternatives=1;
+    recognition.onstart=()=>setVoiceListening(true);
+    recognition.onresult=e=>setAssistantInput(e.results?.[0]?.[0]?.transcript||"");
+    recognition.onerror=()=>setAssistantMessages(m=>[...m,{role:"assistant",text:"I could not hear that clearly. Please check microphone permission and try again."}]);
+    recognition.onend=()=>setVoiceListening(false);
+    recognition.start();
+  }catch(error){setVoiceListening(false);setAssistantMessages(m=>[...m,{role:"assistant",text:"Microphone could not start. Please allow microphone access and try again."}]);}
+}
+function speakMassaweAI(text){
+  if(!("speechSynthesis" in window)){setAssistantMessages(m=>[...m,{role:"assistant",text:"Voice playback is not supported by this browser."}]);return;}
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang=navigator.language||"en-US";
+  utterance.rate=1;
+  window.speechSynthesis.speak(utterance);
+}
+function startJarvisVoice(){
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){setJarvisMessages(m=>[...m,{role:"assistant",text:"Voice input is not supported by this browser. Please use Chrome or type your question."}]);return;}
+  try{
+    const recognition=new SpeechRecognition();
+    recognition.lang=navigator.language||"en-US";
+    recognition.interimResults=false;
+    recognition.maxAlternatives=1;
+    recognition.onstart=()=>setJarvisVoiceListening(true);
+    recognition.onresult=e=>setJarvisInput(e.results?.[0]?.[0]?.transcript||"");
+    recognition.onerror=()=>setJarvisMessages(m=>[...m,{role:"assistant",text:"I could not hear that clearly. Check microphone permission and try again."}]);
+    recognition.onend=()=>setJarvisVoiceListening(false);
+    recognition.start();
+  }catch(error){setJarvisVoiceListening(false);setJarvisMessages(m=>[...m,{role:"assistant",text:"Microphone could not start. Please allow microphone access."}]);}
+}
+function speakJarvis(text){
+  if(!("speechSynthesis" in window)){setJarvisMessages(m=>[...m,{role:"assistant",text:"Voice playback is not supported by this browser."}]);return;}
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang=navigator.language||"en-US";
+  utterance.rate=1;
+  window.speechSynthesis.speak(utterance);
+}
+async function askJarvis(e){
+  e.preventDefault();
+  const q=jarvisInput.trim();
+  if(!q||busy)return;
+  if(user?.id!==MASSAWE_OWNER_ID||user?.role!=="owner"){
+    setJarvisMessages(m=>[...m,{role:"assistant",text:"MASSAWE JARVIS is private to the business owner."}]);
+    return;
+  }
+  setJarvisInput("");
+  setJarvisMessages(m=>[...m,{role:"user",text:q},{role:"assistant",text:"Thinking…"}]);
+  try{
+    const history=jarvisMessages.slice(-8).map(m=>({role:m.role,text:m.text}));
+    const {data,error}=await supabase.functions.invoke("massawe-jarvis",{body:{message:q,history}});
+    if(error)throw error;
+    if(data?.error)throw new Error(data.error);
+    setJarvisMessages(m=>[...m.slice(0,-1),{role:"assistant",text:data.answer||"I couldn't answer just now. Please try again."}]);
+  }catch(error){
+    setJarvisMessages(m=>[...m.slice(0,-1),{role:"assistant",text:error.message||"MASSAWE JARVIS is temporarily unavailable."}]);
+  }
+}
+async function logout(){const {error}=await supabase.auth.signOut();if(error){flash(error.message);return;}setToken("");setUser(null);localStorage.removeItem("me_token");localStorage.removeItem("me_user");setPage("Overview");flash("You have signed out.")}
 async function submitAuth(e){
   e.preventDefault();
   setBusy(true);
