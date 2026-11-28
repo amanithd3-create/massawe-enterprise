@@ -379,3 +379,11 @@ html,body{background:#080808;color:#f5f0e3}
 .auth-modal .logo{background:linear-gradient(145deg,#f6d76b,#a77713)!important;color:#080808!important}
 .auth-modal .link{color:#f4d36a!important}
 @media(max-width:650px){.market-hero{background:radial-gradient(circle at 85% 10%,#594315 0,transparent 28%),linear-gradient(140deg,#080808,#171208 60%,#080808)!important}}
+
+/* MASSAWE JARVIS voice controls */
+.massawe-ai-panel .massawe-ai-messages p{display:flex;align-items:flex-start;gap:8px}
+.massawe-ai-panel .massawe-ai-messages p span{flex:1;min-width:0}
+.massawe-ai-speak{flex:0 0 auto;border:0;background:#eaf3ed;color:#174d35;border-radius:7px;padding:4px 7px;cursor:pointer;font-size:12px}
+.massawe-ai-panel form .massawe-ai-mic{flex:0 0 38px;width:38px;height:38px;border:1px solid #dce5de;border-radius:9px;background:#f1f6f2;color:#174d35;cursor:pointer}
+.massawe-ai-panel form .massawe-ai-mic.listening{background:#d9efff;color:#075985;border-color:#60a5fa;animation:jarvis-pulse 1s infinite}
+@keyframes jarvis-pulse{50%{box-shadow:0 0 0 5px #38bdf833}}
