@@ -747,3 +747,125 @@ td{border-color:#edf2ee}
 .auth-modal .primary.full{background:linear-gradient(100deg,#06432f,#08764d)!important;border-color:#07563b!important;color:#fff!important}
 .auth-modal .link{color:#07563b!important}
 .auth-close{background:#edf3e9!important;color:#174a32!important}
+
+
+/* Public welcome page — match the signed-in dashboard and sign-in palette */
+.marketplace{
+  background:#f3f7f3!important;
+  color:#173b2b!important;
+}
+.market-header{
+  background:linear-gradient(110deg,#ffffff 0%,#f7fbf7 100%)!important;
+  border-bottom:1px solid #dce9df!important;
+  box-shadow:0 8px 26px #063f2e0c!important;
+}
+.market-brand .logo{
+  background:linear-gradient(145deg,#064a35,#078b55)!important;
+  color:#f5d65c!important;
+  border:1px solid #e8bd3e!important;
+  box-shadow:0 7px 20px #063f2e26!important;
+}
+.market-brand b{color:#123c2b!important}
+.market-brand small{color:#718477!important}
+.market-hero{
+  background:
+    radial-gradient(circle at 88% 12%,#e3f1e6 0,transparent 30%),
+    radial-gradient(circle at 8% 100%,#fff3d2 0,transparent 28%),
+    linear-gradient(120deg,#f7fbf7 0%,#edf5ef 58%,#fffdf6 100%)!important;
+  color:#173b2b!important;
+}
+.market-hero h1{color:#073e2d!important}
+.market-hero p{color:#617568!important}
+.market-hero .hero-kicker,.hero-kicker{color:#98751b!important}
+.market-hero .primary,
+.market-actions .primary{
+  background:linear-gradient(105deg,#064a35,#078b55)!important;
+  border-color:#07563b!important;
+  color:#fff!important;
+  box-shadow:0 9px 22px #07563b25!important;
+}
+.market-hero .outline,
+.market-actions .outline{
+  background:#fff!important;
+  border:1px solid #d5e4d8!important;
+  color:#174a32!important;
+}
+.market-hero .primary:hover,
+.market-actions .primary:hover{filter:brightness(1.08)}
+.hero-art .hero-shopping{
+  background:linear-gradient(145deg,#064a35,#078b55)!important;
+  color:#f5d65c!important;
+  box-shadow:0 25px 55px #063f2e30!important;
+  border:1px solid #e8bd3e!important;
+}
+.hero-orbit{border-color:#b8d4c0!important}
+.hero-float{
+  color:#173b2b!important;
+  background:#fffdf7!important;
+  border:1px solid #e8dfc8!important;
+  box-shadow:0 12px 30px #063f2e16!important;
+}
+.float-bottom{background:#eaf5ee!important}
+.market-promo{
+  background:linear-gradient(105deg,#032f24 0%,#07563b 72%,#98751b 100%)!important;
+  box-shadow:0 16px 38px #063f2e20!important;
+}
+.market-promo .promo-tag{color:#f5d65c!important}
+.market-promo p{color:#e3eee5!important}
+.market-promo .primary,.market-join .primary{
+  background:linear-gradient(105deg,#f5d65c,#e8bd3e)!important;
+  color:#173b2b!important;
+  border-color:#e8bd3e!important;
+}
+.market-benefits>div,
+.market-product{
+  background:#fff!important;
+  border-color:#dfe9e1!important;
+  box-shadow:0 9px 26px #173b2b0b!important;
+}
+.market-benefits>div>span{color:#078b55!important}
+.market-products{background:#f3f7f3!important}
+.market-section-head h2,.market-product-info h3{color:#123c2b!important}
+.market-search{
+  background:#fff!important;
+  border-color:#dce8df!important;
+  box-shadow:0 5px 18px #173b2b08!important;
+}
+.category-chips button{
+  background:#fff!important;
+  border-color:#dce8df!important;
+  color:#405e4a!important;
+}
+.category-chips button.active{
+  background:#07563b!important;
+  border-color:#07563b!important;
+  color:#fff!important;
+}
+.market-product-image{
+  background:linear-gradient(135deg,#eaf5ee,#fff8e5)!important;
+}
+.market-join{
+  background:linear-gradient(120deg,#eaf5ee,#fff9e9)!important;
+  border-color:#dce9de!important;
+}
+.market-join h2{color:#073e2d!important}
+.market-footer{
+  background:linear-gradient(105deg,#032f24,#064a35)!important;
+  color:#fff!important;
+}
+.market-footer .text-button{color:#f5d65c!important}
+.auth-modal{
+  background:radial-gradient(circle at 100% 0,#e6f3e9 0,transparent 36%),linear-gradient(145deg,#fff 0%,#fbfdfb 100%)!important;
+  border:1px solid #dce9de!important;
+}
+.auth-modal .overline{color:#98751b!important}
+.auth-modal h1{color:#123c2b!important}
+.auth-modal .primary.full{
+  background:linear-gradient(100deg,#07563b,#078b55)!important;
+  border-color:#07563b!important;
+  color:#fff!important;
+}
+.auth-close{background:#edf5ee!important;color:#174a32!important}
+@media(max-width:600px){
+  .market-hero{background:linear-gradient(145deg,#f7fbf7,#edf5ef 72%,#fff9e9)!important}
+}
