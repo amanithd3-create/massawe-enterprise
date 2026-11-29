@@ -432,3 +432,118 @@ html,body{background:#080808;color:#f5f0e3}
 a{color:inherit}
 img{max-width:100%}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* MASSAWE ENTERPRISE dashboard refresh — forest green, white and gold */
+:root{--me-green:#064b35;--me-deep:#033a2a;--me-bright:#07864f;--me-gold:#e9bd43;--me-ink:#14251d;--me-muted:#66766d;--me-line:#e3eae5;--me-bg:#f4f7f5}
+html,body,#root{min-height:100%;background:var(--me-bg);color:var(--me-ink)}
+.layout{background:var(--me-bg);min-height:100vh}
+.sidebar{width:226px;flex:0 0 226px;background:linear-gradient(180deg,#03442f 0%,#022f23 100%);border-right:0;padding:22px 13px 16px;color:#fff;box-shadow:5px 0 24px #062d1a12}
+.sidebar .brand{padding:0 10px 22px;min-height:68px}
+.sidebar .massawe-sidebar-logo{width:174px;max-height:64px;object-fit:contain;object-position:left center;filter:brightness(0) invert(1)}
+.sidebar .store-chip{background:#ffffff0d;border:1px solid #ffffff20;border-radius:12px;margin:0 0 22px;color:#fff}
+.sidebar .store-chip small,.sidebar .nav-label{color:#b6d2c4}
+.sidebar .avatar{background:#e7bd49;color:#183a29;border-radius:50%;font-weight:800}
+.sidebar .nav{color:#e5f1e9;border-radius:10px;padding:11px 12px;margin:3px 0;font-size:12px;transition:background .18s ease,color .18s ease}
+.sidebar .nav:hover{background:#ffffff15;color:#fff}
+.sidebar .nav.selected{background:linear-gradient(100deg,#07894f,#0b9b5c);color:#fff;box-shadow:0 6px 16px #001f143d}
+.sidebar .count{background:#f1d16d;color:#173b2b}
+.sidebar .side-bottom{border-color:#ffffff28}
+.sidebar .user-name b{color:#fff}
+.sidebar .user-name small{color:#b6d2c4}
+.sidebar .icon-button{background:#ffffff12;border-color:#ffffff2a;color:#fff}
+.main{background:var(--me-bg);min-width:0}
+.topbar{height:68px;padding:0 clamp(14px,3vw,34px);background:#fff;border-bottom:1px solid var(--me-line);box-shadow:0 2px 10px #102d1b08}
+.breadcrumbs{font-size:12px;color:#728077}
+.breadcrumbs b{color:#173b2a}
+.top-right{gap:10px}
+.top-right .outline{border:1px solid #dce7df;border-radius:9px;color:var(--me-green);background:#fff;padding:10px 14px}
+.top-right .logout-action{border-color:#e7d59b;color:#735816}
+.top-right .avatar{background:var(--me-green);color:#fff}
+.content{max-width:1500px;padding:27px clamp(14px,2.8vw,36px) 40px;margin:0 auto}
+.page-head{min-height:126px;align-items:center;padding:24px 28px;margin-bottom:19px;border-radius:16px;background:linear-gradient(110deg,#03432f 0%,#066b42 65%,#07894f 100%);color:#fff;box-shadow:0 12px 28px #063d2920;position:relative;overflow:hidden}
+.page-head:after{content:"";position:absolute;width:240px;height:240px;right:6%;top:-125px;border:28px solid #ffffff10;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05;pointer-events:none}
+.page-head>div{position:relative;z-index:1}
+.page-head .overline{margin:0 0 9px;color:#f2d16c;letter-spacing:2px}
+.page-head h1{font-size:clamp(22px,2.6vw,31px);font-weight:750;letter-spacing:-.8px;color:#fff}
+.page-head .muted{color:#d9e9df;font-size:13px}
+.page-head .actions{margin-left:auto}
+.page-head .actions .primary{background:#f0c84d;color:#173a29;border-color:#f0c84d}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:18px}
+.panel{background:#fff;border:1px solid #e1e9e3;border-radius:15px;box-shadow:0 5px 18px #163b2509}
+.stat{min-height:142px;padding:20px;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:92px;height:92px;right:-19px;top:-25px;border-radius:50%;background:#e8f4eb;pointer-events:none}
+.stat:nth-child(2):after{background:#fff3d7}.stat:nth-child(3):after{background:#e5f1ff}.stat:nth-child(4):after{background:#f0e9ff}
+.stat-top{position:relative;z-index:1;color:#56665c;font-size:12px;font-weight:650}
+.stat-top svg{color:var(--me-bright);width:20px;height:20px;position:relative;z-index:1}
+.stat h2{position:relative;z-index:1;color:#12271c;font-size:29px;font-weight:800;letter-spacing:-1px;margin:12px 0 5px}
+.stat small{position:relative;z-index:1;color:#748278;font-size:11px}
+.columns{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.columns>.panel{min-width:0;overflow:hidden}
+.panel-title{padding:18px 21px;border-bottom:1px solid #eaf0eb}
+.panel-title h3{font-size:17px;color:#143c2a;font-weight:750}
+.panel-title p{font-size:11px;color:#77867c}
+.text-button{color:#087a48;font-size:12px}
+.check-row{padding:14px 21px;border-bottom:1px solid #edf1ee;gap:12px}
+.check-row:last-child{border-bottom:0}
+.check-icon{width:31px;height:31px;border-radius:50%;background:#e7f4eb;color:#087a48;font-weight:800;font-size:12px}
+.check-row b{font-size:12px;color:#1b2b21}
+.check-row small{font-size:11px;color:#7a887e}
+.table-wrap{overflow-x:auto}
+table{min-width:620px}
+th{background:#edf5ef;color:#53685b;padding:13px 15px;font-size:10px}
+td{padding:14px 15px;border-top:1px solid #edf1ee}
+.empty{padding:44px 20px;color:#748278}
+.empty b{color:#173d2a}
+.primary{background:#07583b;border-color:#07583b;border-radius:9px}
+.primary:hover{background:#087548}
+.outline{border-radius:9px}
+.setup-panel{border-radius:15px}
+.massawe-ai-widget{position:fixed;right:20px;bottom:18px;z-index:20}
+.jarvis-widget{bottom:86px;right:20px;z-index:21}
+.massawe-ai-launcher{min-height:48px;padding:0 19px;border-radius:999px;border:1px solid #e3bd45;background:linear-gradient(105deg,#f6d66f,#dcae2c)!important;color:#173725!important;box-shadow:0 8px 24px #123c2528!important;gap:9px}
+.massawe-ai-launcher b{font-size:12px;letter-spacing:.2px}
+.massawe-ai-launcher small{background:#17372512!important;color:#173725!important;border-radius:20px;padding:4px 8px}
+.massawe-ai-panel{right:0;bottom:58px;width:min(370px,calc(100vw - 28px));border:1px solid #d8e6dc!important;border-radius:16px;box-shadow:0 18px 55px #0a2c1d30}
+.massawe-ai-panel>header{background:linear-gradient(100deg,#03442f,#08784a)!important}
+.massawe-ai-status{background:#eaf4ed!important;color:#12603d!important}
+.massawe-ai-messages{background:#f8fbf8!important}
+.massawe-ai-messages p.assistant{background:#fff!important;color:#24372b!important;border:1px solid #e2ebe4!important}
+.massawe-ai-messages p.user{background:#087b49!important;color:#fff!important}
+.massawe-ai-quick{border-color:#e4ece6!important}
+.massawe-ai-quick button{background:#eff6f0!important;color:#155a3b!important;border:1px solid #dce9df!important}
+.massawe-ai-panel form{background:#fff!important;border-top:1px solid #e5ece7!important}
+.massawe-ai-panel form input{background:#f8faf8!important;color:#203329!important;border:1px solid #dce7df!important}
+.toast{z-index:40}
+@media(max-width:900px){.sidebar{width:218px;flex-basis:218px}.content{padding:22px 17px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ .sidebar{width:270px;flex-basis:270px;background:linear-gradient(180deg,#03442f,#022f23);box-shadow:18px 0 45px #001b1266}
+ .sidebar .close-mobile{color:#fff}
+ .topbar{height:60px;padding:0 12px;gap:9px}
+ .breadcrumbs{font-size:11px}
+ .top-right{gap:6px}
+ .top-right .outline{padding:8px 9px;font-size:10px}
+ .top-right .avatar{width:29px;height:29px}
+ .content{padding:17px 12px 34px}
+ .page-head{min-height:120px;padding:20px 18px;border-radius:13px;margin-bottom:13px}
+ .page-head h1{font-size:22px;line-height:1.2}
+ .page-head .muted{font-size:11px;line-height:1.5}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:13px}
+ .stat{min-height:122px;padding:13px;border-radius:12px}
+ .stat-top{font-size:10px}
+ .stat h2{font-size:23px;margin:10px 0 4px}
+ .stat small{font-size:9px}
+ .columns{gap:13px}
+ .panel-title{padding:14px}
+ .panel-title h3{font-size:15px}
+ .check-row{padding:12px 14px}
+ .check-row b{font-size:11px}
+ .check-row small{font-size:10px}
+ .massawe-ai-widget{right:12px;bottom:12px}
+ .jarvis-widget{right:12px;bottom:72px}
+ .massawe-ai-launcher{min-height:42px;padding:0 13px;font-size:11px}
+ .massawe-ai-launcher b{font-size:10px}
+ .massawe-ai-panel{bottom:51px}
+ .jarvis-widget .massawe-ai-panel{bottom:51px}
+}
+@media(max-width:390px){.top-right .outline span{display:none}.stats{gap:8px}.stat{padding:11px}}
