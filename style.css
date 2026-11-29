@@ -634,3 +634,80 @@ td{border-color:#edf2ee}
  .massawe-ai-launcher{min-height:42px;padding:0 13px}
  .massawe-ai-panel{bottom:52px}
 }
+
+
+/* MASSAWE navigation + storefront refinement */
+:root{--me-forest:#063f2e;--me-deep:#032f24;--me-green:#078b55;--me-gold:#e8bd3e;--me-mint:#eaf5ee;--me-ink:#173b2b}
+.layout{min-height:100vh;align-items:stretch;background:#f3f7f3}
+.sidebar{position:sticky;top:0;align-self:flex-start;height:100vh;min-height:100vh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b9d6c4 #063f2e;background:linear-gradient(180deg,#064a35 0%,#033728 100%);border-right:1px solid #0c6145;color:#f3fff7;padding:18px 13px 16px}
+.sidebar::-webkit-scrollbar{width:8px}
+.sidebar::-webkit-scrollbar-track{background:#063f2e;border-radius:10px}
+.sidebar::-webkit-scrollbar-thumb{background:#b9d6c4;border:2px solid #063f2e;border-radius:10px}
+.sidebar .brand{color:#fff}
+.sidebar .brand small{color:#c0d8ca}
+.sidebar .store-chip{background:#ffffff0c;border-color:#ffffff24;color:#fff}
+.sidebar .store-chip small{color:#c0d8ca}
+.sidebar .avatar{background:linear-gradient(145deg,#f5d65c,#dcae26);color:#143c29}
+.sidebar .nav-label{color:#b8d5c4}
+.sidebar .nav{color:#e8f5ed}
+.sidebar .nav:hover{background:#ffffff14;color:#fff}
+.sidebar .nav.selected{background:linear-gradient(100deg,#078b55,#0aa866);color:#fff;box-shadow:0 7px 18px #001d1433}
+.sidebar .count{background:#e8bd3e;color:#173b2b}
+.sidebar .side-bottom{border-color:#ffffff26}
+.sidebar .user-name small{color:#c0d8ca}
+.sidebar .icon-button{background:#ffffff12;border-color:#ffffff28;color:#fff}
+.main{min-height:100vh;background:#f3f7f3}
+.topbar{background:#fff}
+.content{max-width:1400px}
+.panel{border-color:#e0eae2;box-shadow:0 9px 28px #173b2b0a}
+.primary{background:#07563b;border-color:#07563b}
+.primary:hover{background:#08764d;border-color:#08764d}
+.nav:focus-visible,.primary:focus-visible,.outline:focus-visible,.link:focus-visible{outline:3px solid #e8bd3e;outline-offset:2px}
+/* The navigation scrolls independently from the dashboard on phones too. */
+@media(max-width:650px){
+ .sidebar{position:fixed;top:0;bottom:0;left:0;height:100dvh;min-height:0;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:22px}
+ .sidebar.open{transform:translateX(0)}
+ .sidebar .side-bottom{margin-top:18px;flex-shrink:0}
+}
+/* Public storefront: consistent emerald, warm gold and clean ivory */
+.marketplace{background:#f7faf7;color:#173b2b}
+.market-header{background:#fff;border-bottom:1px solid #e2ebe3;box-shadow:0 5px 22px #173b2b08}
+.market-brand .logo{background:linear-gradient(145deg,#08764d,#03442f);color:#f5d65c;box-shadow:0 7px 18px #063f2e25}
+.market-brand b{color:#123c2b}
+.market-hero{background:radial-gradient(circle at 82% 20%,#dcefe2 0,transparent 27%),linear-gradient(120deg,#edf6ef 0%,#fbfcf8 62%,#f8f1d9 100%)}
+.market-hero h1{color:#123c2b}
+.hero-kicker{color:#08764d}
+.market-hero p{color:#63766a}
+.market-hero .primary{background:linear-gradient(105deg,#07563b,#078b55);border-color:#07563b;color:#fff;box-shadow:0 9px 22px #07563b25}
+.market-hero .outline{background:#fff;border-color:#d5e4d8;color:#174a32}
+.hero-art .hero-shopping{background:linear-gradient(145deg,#08764d,#033b2a);color:#f5d65c;box-shadow:0 25px 55px #063f2e30}
+.hero-orbit{border-color:#b8d4c0}
+.hero-float{color:#17432e;border-color:#e5eadc}
+.float-top{background:#fff7dc}.float-bottom{background:#e6f5eb}
+.market-promo{background:linear-gradient(105deg,#063f2e,#08764d 70%,#b88d22);box-shadow:0 15px 38px #063f2e20}
+.market-promo .promo-tag{color:#f8df8c}.market-promo p{color:#e0f0e5}
+.market-promo .primary,.market-join .primary{background:#f1cd59;color:#173b2b;border-color:#e6bd3d}
+.market-benefits>div{border-color:#e2ebe3;box-shadow:0 8px 24px #173b2b08}
+.market-benefits>div:nth-child(1)>span,.market-benefits>div:nth-child(2)>span,.market-benefits>div:nth-child(3)>span{color:#08764d}
+.market-products{background:#f7faf7}
+.market-products .hero-kicker{color:#a47b18}
+.market-section-head h2{color:#123c2b}
+.market-search{border-color:#dce8de;box-shadow:0 5px 18px #173b2b08}
+.category-chips button{border-color:#dce8de;color:#405e4a}
+.category-chips button.active{background:#07563b;border-color:#07563b;color:#fff}
+.market-product{border-color:#e1eae2;box-shadow:0 10px 28px #173b2b0c}
+.market-product:nth-child(4n+1) .market-product-image,.market-product:nth-child(4n+2) .market-product-image,.market-product:nth-child(4n+3) .market-product-image,.market-product:nth-child(4n+4) .market-product-image{background:linear-gradient(135deg,#e5f1e7,#f8f3df)}
+.market-join{background:#edf5ee;border-color:#dce9de}
+.market-join h2{color:#173f2b}
+.market-footer{background:#063f2e;color:#fff}
+.market-footer .text-button{color:#f3d66d}
+/* Refined sign-in and registration dialog */
+.auth-modal{background:radial-gradient(circle at 100% 0,#e6f3e9 0,transparent 36%),linear-gradient(145deg,#fff 0%,#fbfdfb 100%);border:1px solid #dce9de;box-shadow:0 28px 90px #063f2e26}
+.auth-modal .logo.large,.auth-modal .massawe-auth-logo{border-color:#e8bd3e}
+.auth-modal .overline{color:#98751b}
+.auth-modal h1{color:#123c2b}
+.auth-modal .primary.full{background:linear-gradient(100deg,#07563b,#078b55);border-color:#07563b}
+.auth-modal .link{color:#07563b}
+.auth-modal .link:hover{color:#98751b}
+.auth-close{background:#edf5ee;color:#174a32}
+@media(max-width:560px){.auth-modal{box-shadow:0 18px 55px #063f2e2b}}
