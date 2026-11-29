@@ -394,3 +394,25 @@ html,body{background:#080808;color:#f5f0e3}
 @media (max-width: 640px) {
   .jarvis-widget { bottom: 86px; }
 }
+
+
+/* Global marketplace launch: market preference and international information */
+.market-region-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px clamp(16px,4vw,54px);background:#101010;border-bottom:1px solid #70551d;color:#f5e8c8}
+.market-region-bar>div{display:flex;align-items:center;gap:11px;min-width:0}
+.market-region-globe{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#211a0d;font-size:19px}
+.market-region-bar b,.market-region-bar small{display:block}
+.market-region-bar b{font-size:12px;color:#f5d56e}
+.market-region-bar small{font-size:10px;color:#bdb5a4;margin-top:3px}
+.market-region-bar label{display:flex;align-items:center;gap:9px;font-size:10px;color:#d9c99f;font-weight:700}
+.market-region-bar select{min-width:170px;max-width:220px;padding:9px 11px;border:1px solid #80621d;border-radius:8px;background:#17130a;color:#f5e8c8;font-size:11px}
+.market-global-info{padding:clamp(24px,5vw,54px);background:#0b0b0b;color:#f5f0e3;border-top:1px solid #302513;border-bottom:1px solid #302513}
+.market-global-heading{max-width:760px;margin:0 auto 22px;text-align:center}
+.market-global-heading>span{font-size:9px;font-weight:900;letter-spacing:1.6px;color:#e9bd43}
+.market-global-heading h2{margin:9px 0;color:#f7e7b0;font:500 clamp(23px,4vw,34px) Georgia,serif}
+.market-global-heading p{margin:0;color:#c8c0ad;font-size:12px;line-height:1.8}
+.market-global-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1080px;margin:auto}
+.market-global-grid article{padding:17px;border:1px solid #70551d;border-radius:12px;background:#111}
+.market-global-grid b,.market-global-grid small{display:block}
+.market-global-grid b{font-size:12px;color:#f5d56e}
+.market-global-grid small{margin-top:8px;color:#c8c0ad;font-size:10px;line-height:1.7}
+@media(max-width:650px){.market-region-bar{align-items:stretch;flex-direction:column}.market-region-bar label{align-items:stretch;flex-direction:column}.market-region-bar select{max-width:none;width:100%}.market-global-grid{grid-template-columns:1fr}}
