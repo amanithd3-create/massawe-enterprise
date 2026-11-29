@@ -711,3 +711,39 @@ td{border-color:#edf2ee}
 .auth-modal .link:hover{color:#98751b}
 .auth-close{background:#edf5ee;color:#174a32}
 @media(max-width:560px){.auth-modal{box-shadow:0 18px 55px #063f2e2b}}
+
+
+/* MASSAWE public welcome page — premium emerald, champagne gold and ivory */
+.marketplace{background:#f7f6ef!important;color:#173a2b}
+.market-header{background:#fffdf7!important;border-bottom:1px solid #e8dfc8!important;box-shadow:0 8px 28px #102f1d0d!important}
+.market-brand .logo{background:linear-gradient(145deg,#06432f,#08764d)!important;color:#f4d778!important;box-shadow:0 8px 22px #063f2e30!important}
+.market-brand b{color:#073e2d!important}
+.market-hero{background:radial-gradient(ellipse at 83% 18%,#d6e9d9 0,transparent 32%),linear-gradient(120deg,#073e2d 0%,#07563b 58%,#0b7650 100%)!important;color:#fff!important}
+.market-hero h1{color:#fff!important}
+.market-hero p{color:#e3eee5!important}
+.market-hero .hero-kicker,.hero-kicker{color:#f2d477!important}
+.market-hero .primary{background:linear-gradient(105deg,#f4d879,#dfb943)!important;border-color:#e8c65d!important;color:#173b2b!important;box-shadow:0 10px 26px #001e1438!important}
+.market-hero .outline{background:#ffffff12!important;border:1px solid #ffffff70!important;color:#fff!important}
+.hero-art .hero-shopping{background:linear-gradient(145deg,#f3d778,#d5a92f)!important;color:#073e2d!important;box-shadow:0 25px 55px #001e1438!important}
+.hero-orbit{border-color:#ffffff45!important}
+.hero-float{color:#173b2b!important;border:1px solid #eadfbf!important;box-shadow:0 12px 30px #001e1422!important}
+.float-top{background:#fffaf0!important}.float-bottom{background:#e9f4e9!important}
+.market-promo{background:linear-gradient(105deg,#042f24 0%,#07563b 68%,#967323 100%)!important;box-shadow:0 18px 40px #063f2e26!important}
+.market-promo .promo-tag{color:#f4d879!important}.market-promo p{color:#e7eee7!important}
+.market-promo .primary,.market-join .primary{background:#f1d16c!important;color:#173b2b!important;border-color:#e5bf4d!important}
+.market-benefits>div{background:#fffdf7!important;border-color:#e9e2d0!important;box-shadow:0 10px 26px #173b2b0b!important}
+.market-products{background:#f7f6ef!important}
+.market-section-head h2,.market-join h2{color:#073e2d!important}
+.market-search{background:#fff!important;border-color:#e4e1d4!important}
+.category-chips button.active{background:#07563b!important;border-color:#07563b!important}
+.market-product{background:#fffdf8!important;border-color:#e9e2d0!important;box-shadow:0 12px 28px #173b2b10!important}
+.market-product:nth-child(4n+1) .market-product-image,.market-product:nth-child(4n+2) .market-product-image,.market-product:nth-child(4n+3) .market-product-image,.market-product:nth-child(4n+4) .market-product-image{background:linear-gradient(135deg,#e6f0e7,#f8edcf)!important}
+.market-join{background:linear-gradient(120deg,#e8f1e8,#fff8e7)!important;border-color:#e5dfca!important}
+.market-footer{background:#032f24!important;color:#fff!important}
+.market-footer .text-button{color:#f4d879!important}
+.auth-modal{background:radial-gradient(circle at 100% 0,#e4efe3 0,transparent 38%),linear-gradient(145deg,#fffdf7,#f7f6ef)!important;border:1px solid #e7dec7!important}
+.auth-modal .overline{color:#9b781e!important}
+.auth-modal h1{color:#073e2d!important}
+.auth-modal .primary.full{background:linear-gradient(100deg,#06432f,#08764d)!important;border-color:#07563b!important;color:#fff!important}
+.auth-modal .link{color:#07563b!important}
+.auth-close{background:#edf3e9!important;color:#174a32!important}
