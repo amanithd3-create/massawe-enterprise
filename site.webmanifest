@@ -7,10 +7,10 @@
   "theme_color": "#064a33",
   "icons": [
     {
-      "src": "/massawe-enterprise/massawe-logo.svg",
-      "sizes": "any",
+      "src": "/massawe-enterprise/favicon.svg",
+      "sizes": "512x512",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
