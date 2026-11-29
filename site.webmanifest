@@ -1,0 +1,16 @@
+{
+  "name": "MASSAWE ENTERPRISE",
+  "short_name": "Massawe",
+  "start_url": "/massawe-enterprise/",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#174d35",
+  "icons": [
+    {
+      "src": "/massawe-enterprise/massawe-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
