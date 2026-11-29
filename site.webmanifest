@@ -3,8 +3,8 @@
   "short_name": "Massawe",
   "start_url": "/massawe-enterprise/",
   "display": "standalone",
-  "background_color": "#080808",
-  "theme_color": "#174d35",
+  "background_color": "#f3f7f4",
+  "theme_color": "#064a33",
   "icons": [
     {
       "src": "/massawe-enterprise/massawe-logo.svg",
