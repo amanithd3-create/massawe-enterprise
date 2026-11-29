@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amanithd3-create.github.io/massawe-enterprise/sitemap.xml
