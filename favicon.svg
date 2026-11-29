@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>Massawe Enterprise</title>
+<rect width="512" height="512" rx="112" fill="#fff"/>
+<path d="M72 292 166 113q12-23 31-2l69 80 73-84q18-21 32 3l74 180h-84l-42-99-53 63q-16 19-32 0l-57-65-48 103z" fill="#075b35"/>
+<path d="M66 320c99-49 180-82 277-143 42-26 78-54 113-92-17 47-51 91-97 126-77 58-178 94-293 109z" fill="#f28a00"/>
+<path d="M266 300h171l-25 90H290z" fill="#075b35"/>
+<path d="M286 324h128M293 350h113M312 300l13 90M363 300l-2 90" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/>
+<circle cx="316" cy="416" r="19" fill="#075b35"/><circle cx="397" cy="416" r="19" fill="#075b35"/>
+<circle cx="316" cy="416" r="7" fill="#fff"/><circle cx="397" cy="416" r="7" fill="#fff"/>
+</svg>
