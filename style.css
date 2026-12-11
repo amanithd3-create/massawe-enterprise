@@ -869,3 +869,19 @@ td{border-color:#edf2ee}
 @media(max-width:600px){
   .market-hero{background:linear-gradient(145deg,#f7fbf7,#edf5ef 72%,#fff9e9)!important}
 }
+
+
+/* Manual M-Pesa checkout */
+.checkout-total{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid #e4e9e4;border-radius:12px;background:#f7faf7}
+.checkout-total b{font-size:1.2rem;color:#07563b}
+.checkout-payment-card{display:grid;gap:9px;padding:20px;border:1px solid #dce9de;border-radius:16px;background:linear-gradient(145deg,#f5fbf6,#fff9e9)}
+.checkout-payment-card>span{font-size:.72rem;font-weight:800;letter-spacing:.12em;color:#98751b}
+.checkout-payment-card h2{margin:0;color:#07563b;font-size:1.8rem}
+.checkout-payment-card p{margin:4px 0 0;color:#526358}
+.checkout-payment-card b{color:#173b2b}
+.checkout-payment-card .mpesa-number{font-size:1.45rem;letter-spacing:.04em;color:#07563b}
+.checkout-payment-card small{color:#6b756e;line-height:1.5}
+.checkout-payment-card+.field{margin-top:14px}
+.checkout-payment-card~.notice{line-height:1.6}
+.checkout-payment-card~.notice a{display:inline-block;margin-left:5px;color:#07563b;font-weight:700}
+@media(max-width:600px){.checkout-payment-card .mpesa-number{font-size:1.25rem}.checkout-total{gap:10px}}
