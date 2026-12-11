@@ -87,7 +87,7 @@ async function load() {
         if(connectionError) throw connectionError;
         setConnections(connectionRows||[]);
         const {data: commissionRows,error: commissionError}=await supabase.from("order_commissions").select("*, businesses(name)").order("created_at",{ascending:false});
-        if(!commissionError) setCommissions(commissionRows||[]);\n        const {data:orderRows,error:orderRowsError}=await supabase.from("orders").select("*,order_items(*),payments(*)").order("created_at",{ascending:false});\n        if(!orderRowsError){setOrders((orderRows||[]).map(o=>({...o,orderNumber:o.order_number,customerName:o.shipping_address?.customerName||"Customer",createdAt:o.created_at,total:o.total_tzs,paymentStatus:String(o.payment_status||"unpaid").toUpperCase(),status:String(o.status||"pending").toUpperCase(),paymentRecord:o.payments?.[0]||null})));}
+        if(!commissionError) setCommissions(commissionRows||[]);
         const [o,d,c,ds] = await Promise.all([
           api("/orders"),
           api("/admin/dashboard"),
@@ -102,6 +102,8 @@ async function load() {
       } catch (error) {
         console.warn("Other dashboard services:", error.message);
       }
+      const {data:orderRows,error:orderRowsError}=await supabase.from("orders").select("*,order_items(*),payments(*)").order("created_at",{ascending:false});
+      if(!orderRowsError){setOrders((orderRows||[]).map(o=>({...o,orderNumber:o.order_number,customerName:o.shipping_address?.customerName||"Customer",createdAt:o.created_at,total:o.total_tzs,paymentStatus:String(o.payment_status||"unpaid").toUpperCase(),status:String(o.status||"pending").toUpperCase(),paymentRecord:o.payments?.[0]||null})));}
     }
   } catch (error) {
     console.warn("Product catalogue unavailable; showing showcase items:", error.message);
@@ -440,5 +442,5 @@ function Intelligence({products=[],orders=[],customers=[],businesses=[]}){
 
 function Field({label,children,full}){return <label className={`field ${full?"full":""}`}><span>{label}</span>{children}</label>}
 function Empty({title,text}){return <div className="empty"><b>{title}</b><p>{text}</p></div>}
-function OrderTable({orders,updateOrder,confirmManualPayment}){return <table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>TOTAL</th><th>PAYMENT</th><th>ORDER STATUS</th></tr></thead><tbody>{orders.map(o=><tr key={o.id}><td><b>{o.orderNumber}</b></td><td>{o.customerName}</td><td>{new Date(o.createdAt).toLocaleDateString()}</td><td>{money(o.total)}</td><td><span className={`pill ${o.paymentStatus==="PAID"?"green":"orange"}`}>{o.paymentStatus}</span>{o.paymentRecord?.status==="customer_submitted"&&<small>Customer says paid · verify M-Pesa</small>}</td><td><select className="status-select" value={o.status} onChange={e=>updateOrder(o.id,e.target.value)}>{["PENDING","PROCESSING","FULFILLED","SHIPPED","CANCELLED","REFUNDED"].map(s=><option key={s}>{s}</option>)}</select>{o.paymentRecord?.status==="customer_submitted"&&<button className="primary" onClick={()=>confirmManualPayment(o.id)}>Confirm payment</button>}</td></tr>)}</tbody></table>}
+function OrderTable({orders,updateOrder,confirmManualPayment}){return <table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>TOTAL</th><th>PAYMENT</th><th>ORDER STATUS</th></tr></thead><tbody>{orders.map(o=><tr key={o.id}><td><b>{o.orderNumber}</b></td><td>{o.customerName}</td><td>{new Date(o.createdAt).toLocaleDateString()}</td><td>{money(o.total)}</td><td><span className={`pill ${o.paymentStatus==="PAID"?"green":"orange"}`}>{o.paymentStatus}</span>{o.paymentRecord?.status==="customer_submitted"&&<small>Customer says paid · receipt: {o.paymentRecord?.raw_event?.receipt||"not supplied"}</small>}</td><td><select className="status-select" value={o.status} onChange={e=>updateOrder(o.id,e.target.value)}>{["PENDING","PROCESSING","FULFILLED","SHIPPED","CANCELLED","REFUNDED"].map(s=><option key={s}>{s}</option>)}</select>{o.paymentRecord?.status==="customer_submitted"&&<button className="primary" onClick={()=>confirmManualPayment(o.id)}>Confirm payment</button>}</td></tr>)}</tbody></table>}
 createRoot(document.getElementById("root")).render(<App/>);
