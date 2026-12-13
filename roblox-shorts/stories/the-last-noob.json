@@ -1,0 +1,51 @@
+{
+  "title": "THE LAST NOOB",
+  "platform": [
+    "youtube_shorts",
+    "tiktok"
+  ],
+  "language": "English",
+  "aspect_ratio": "9:16",
+  "target_duration_seconds": 30,
+  "genre": "Roblox survival horror",
+  "visual_style": "blocky Roblox game world, cinematic lighting, suspenseful camera movement",
+  "characters": [
+    {
+      "name": "Noob",
+      "description": "classic Roblox noob avatar, yellow head, simple smiling face, blue torso, green legs"
+    },
+    {
+      "name": "Clone",
+      "description": "an exact visual duplicate of Noob with an unnervingly still smile"
+    }
+  ],
+  "scenes": [
+    {
+      "seconds": 5,
+      "description": "A deserted Roblox server loads at night. The lone noob stands in an empty spawn plaza beside a fountain.",
+      "voiceover": "Everyone disappeared. The entire server... except me."
+    },
+    {
+      "seconds": 5,
+      "description": "The noob opens the player list. Only his own name remains.",
+      "voiceover": "I checked the player list. I was the only one left."
+    },
+    {
+      "seconds": 6,
+      "description": "A strange red glow appears beneath the fountain, revealing a hidden stairwell.",
+      "voiceover": "Then I saw something glowing underneath the fountain."
+    },
+    {
+      "seconds": 6,
+      "description": "The noob enters an underground server room. Monitors show the missing players' avatars.",
+      "voiceover": "Every missing player was here. Trapped inside the server."
+    },
+    {
+      "seconds": 8,
+      "description": "A footstep sounds behind the noob. An identical clone steps out of the darkness. The lights fail; the clone's silhouette remains.",
+      "voiceover": "Then I heard footsteps behind me. It was... me."
+    }
+  ],
+  "ending": "Hard blackout on the clone reveal. Cliffhanger: do not resolve the confrontation.",
+  "status": "story_brief_ready_video_generation_not_yet_configured"
+}
